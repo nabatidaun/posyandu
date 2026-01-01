@@ -1,0 +1,342 @@
+/* dashboard.css - Khusus halaman dashboard */
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #858796;
+    --success-color: #1cc88a;
+    --info-color: #36b9cc;
+    --warning-color: #f6c23e;
+    --danger-color: #e74a3b;
+    --purple-color: #6f42c1;
+    --pink-color: #e83e8c;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2e59d9 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Sidebar untuk dashboard */
+.sidebar {
+    background: white;
+    min-height: calc(100vh - 56px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    z-index: 100;
+}
+
+.sidebar .nav-link {
+    color: #333;
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.3s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(78, 115, 223, 0.1);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-left-color: #2e59d9;
+}
+
+.sidebar .nav-link[data-bs-toggle="collapse"] .bi-chevron-down {
+    transition: transform 0.3s;
+}
+
+.sidebar .nav-link[data-bs-toggle="collapse"]:not(.collapsed) .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Chart container */
+.chart-area {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.chart-pie {
+    position: relative;
+    height: 250px;
+}
+
+.chart-bar {
+    position: relative;
+    height: 300px;
+}
+
+/* Card styles */
+.border-left-primary {
+    border-left: 0.25rem solid var(--primary-color) !important;
+}
+
+.border-left-success {
+    border-left: 0.25rem solid var(--success-color) !important;
+}
+
+.border-left-info {
+    border-left: 0.25rem solid var(--info-color) !important;
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid var(--warning-color) !important;
+}
+
+.border-left-danger {
+    border-left: 0.25rem solid var(--danger-color) !important;
+}
+
+.border-left-purple {
+    border-left: 0.25rem solid var(--purple-color) !important;
+}
+
+/* Button colors */
+.btn-purple {
+    background-color: var(--purple-color) !important;
+    border-color: var(--purple-color) !important;
+    color: white !important;
+}
+
+.btn-purple:hover {
+    background-color: #5a32a3 !important;
+    border-color: #5a32a3 !important;
+}
+
+.btn-pink {
+    background-color: var(--pink-color) !important;
+    border-color: var(--pink-color) !important;
+    color: white !important;
+}
+
+/* Quick action buttons */
+.quick-action-btn {
+    transition: all 0.3s;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border-color: rgba(0,0,0,0.1);
+}
+
+/* Quick stats cards */
+.quick-stat-card {
+    transition: all 0.3s;
+    border: 1px solid #e3e6f0 !important;
+}
+
+.quick-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-color: var(--primary-color) !important;
+}
+
+/* Progress bars */
+.progress {
+    background-color: #eaecf4;
+    border-radius: 0.35rem;
+    font-size: 0.75rem;
+}
+
+.progress-bar {
+    font-weight: 600;
+}
+
+/* Table styling */
+.table-sm th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.table-sm td {
+    font-size: 0.85rem;
+    vertical-align: middle;
+}
+
+/* Badge sizes */
+.badge {
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Performance indicators */
+.progress[style*="height: 20px"] {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Main content */
+main {
+    padding-top: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 56px;
+        left: -100%;
+        width: 250px;
+        transition: left 0.3s;
+        z-index: 1000;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+    
+    .chart-area,
+    .chart-bar {
+        height: 250px;
+    }
+    
+    .chart-pie {
+        height: 200px;
+    }
+    
+    .quick-stat-card {
+        padding: 1rem !important;
+    }
+    
+    .quick-action-btn {
+        padding: 1.5rem 0.5rem !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .sidebar,
+    .btn-toolbar,
+    .dropdown,
+    .quick-action-btn,
+    .no-print {
+        display: none !important;
+    }
+    
+    main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+    
+    .card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    .table {
+        font-size: 10px !important;
+    }
+}
+
+/* Animation for cards */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Stagger animations */
+.row > div:nth-child(1) .card { animation-delay: 0.1s; }
+.row > div:nth-child(2) .card { animation-delay: 0.2s; }
+.row > div:nth-child(3) .card { animation-delay: 0.3s; }
+.row > div:nth-child(4) .card { animation-delay: 0.4s; }
+.row > div:nth-child(5) .card { animation-delay: 0.5s; }
+.row > div:nth-child(6) .card { animation-delay: 0.6s; }
+
+/* Custom scrollbar for sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Status colors for badges */
+.bg-pink {
+    background-color: var(--pink-color) !important;
+}
+
+.text-pink {
+    color: var(--pink-color) !important;
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
